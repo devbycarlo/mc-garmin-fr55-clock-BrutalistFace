@@ -6,7 +6,6 @@ A clean, dark high-contrast watch face tailored for Garmin memory-in-pixel (MIP)
 
 ## What it shows
 - **Time (HH:MM):** Centered, high-contrast display.
-- **Date String:** Day of Week, Day, and Month.
 - **Battery Status:** 10 vertical bars (one per 10%), filled to match the current battery level.
 - **Ambient Sleep Mode:** Screen black-out when entering low-power mode (wrist down), maximizing battery endurance.
 
