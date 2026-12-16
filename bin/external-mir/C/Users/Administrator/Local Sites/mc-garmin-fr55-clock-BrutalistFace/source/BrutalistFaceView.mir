@@ -30,24 +30,27 @@ C__Users_Administrator_Local_Sites_mc_garmin_fr55_clock_BrutalistFace_source_Bru
         invoke %tmp.2 %tmp.3();
 C__Users_Administrator_Local_Sites_mc_garmin_fr55_clock_BrutalistFace_source_BrutalistFaceView_mc_11_26_13_4_stop:
     }
-    [ @file = "C:\Users\Administrator\Local Sites\mc-garmin-fr55-clock-BrutalistFace\source\BrutalistFaceView.mc"; @line = 20; @symbol_functiondef = [onLayout,20,13,21]; @symbol_param<0> = [dc,20,22,24]; @symbol_param<0>_type<0> = [Dc,20,28,30]; ]
+    [ @file = "C:\Users\Administrator\Local Sites\mc-garmin-fr55-clock-BrutalistFace\source\BrutalistFaceView.mc"; @line = 19; @position = 18; @symbol_vardef = [showDate,19,18,26]; ]
+    protected
+    var showDate = false;
+    [ @file = "C:\Users\Administrator\Local Sites\mc-garmin-fr55-clock-BrutalistFace\source\BrutalistFaceView.mc"; @line = 23; @symbol_functiondef = [onLayout,23,13,21]; @symbol_param<0> = [dc,23,22,24]; @symbol_param<0>_type<0> = [Dc,23,28,30]; ]
     function onLayout(dc as Dc) as Void {
-C__Users_Administrator_Local_Sites_mc_garmin_fr55_clock_BrutalistFace_source_BrutalistFaceView_mc_20_40_22_4_start:
-[ "C:\Users\Administrator\Local Sites\mc-garmin-fr55-clock-BrutalistFace\source\BrutalistFaceView.mc" 21 8 ]
+C__Users_Administrator_Local_Sites_mc_garmin_fr55_clock_BrutalistFace_source_BrutalistFaceView_mc_23_40_25_4_start:
+[ "C:\Users\Administrator\Local Sites\mc-garmin-fr55-clock-BrutalistFace\source\BrutalistFaceView.mc" 24 8 ]
         %tmp.1 = self;
-        symbol [ setLayout %tmp.2 21 8 17 ];
+        symbol [ setLayout %tmp.2 24 8 17 ];
         %tmp.2 = getv function %tmp.1 :setLayout;
-        symbol [ Rez %tmp.4 21 18 21 ];
+        symbol [ Rez %tmp.4 24 18 21 ];
         %tmp.4 = getv ? :Rez;
-        symbol [ Layouts %tmp.5 21 22 29 ];
+        symbol [ Layouts %tmp.5 24 22 29 ];
         %tmp.5 = getv %tmp.4 :Layouts;
-        symbol [ WatchFaceBrutalist %tmp.6 21 30 48 ];
+        symbol [ WatchFaceBrutalist %tmp.6 24 30 48 ];
         %tmp.6 = getv function %tmp.5 :WatchFaceBrutalist;
         %tmp.7 = lgetv %dc;
-        symbol [ dc %tmp.7 21 49 51 ];
+        symbol [ dc %tmp.7 24 49 51 ];
         %tmp.8 = invoke %tmp.5 %tmp.6(%tmp.7);
         invoke %tmp.1 %tmp.2(%tmp.8);
-C__Users_Administrator_Local_Sites_mc_garmin_fr55_clock_BrutalistFace_source_BrutalistFaceView_mc_20_40_22_4_stop:
+C__Users_Administrator_Local_Sites_mc_garmin_fr55_clock_BrutalistFace_source_BrutalistFaceView_mc_23_40_25_4_stop:
     }
 }
 [ @file = "C:\Users\Administrator\Local Sites\mc-garmin-fr55-clock-BrutalistFace\source\BrutalistFaceView.mc"; @line = 1; ]
