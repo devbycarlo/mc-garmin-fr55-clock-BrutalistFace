@@ -18,6 +18,9 @@ class BaseFaceView extends WatchUi.WatchFace {
     protected var lastTime = null;
     protected var lastDate = null;
     protected var lastBattery = null;
+
+    // Show/hide date display (set to false in BrutalistFace)
+    protected var showDate = true;
     protected var batteryStr = "";
 
     // Battery is polled at most once per minute
@@ -60,7 +63,9 @@ class BaseFaceView extends WatchUi.WatchFace {
     // Forget the rendered state so the next tick repaints (e.g. after wake)
     function invalidateCache() as Void {
         lastTime = null;
-        lastDate = null;
+        if (showDate) {
+            lastDate = null;
+        }
         lastBattery = null;
         batteryPct = -1;
         batteryMinute = -1;
@@ -70,7 +75,9 @@ class BaseFaceView extends WatchUi.WatchFace {
     function bindLabels() as Void {
         if (timeLabel == null) {
             timeLabel = View.findDrawableById("HoursAndMinutes") as Text;
-            dateLabel = View.findDrawableById("Date") as Text;
+            if (showDate) {
+                dateLabel = View.findDrawableById("Date") as Text;
+            }
             batteryLabel = View.findDrawableById("Battery") as Text;
         }
     }
@@ -133,7 +140,7 @@ class BaseFaceView extends WatchUi.WatchFace {
             }
         }
 
-        if (timeStr.equals(lastTime) && dateStr.equals(lastDate) && batteryStr.equals(lastBattery)) {
+        if (timeStr.equals(lastTime) && (showDate ? dateStr.equals(lastDate) : true) && batteryStr.equals(lastBattery)) {
             return;
         }
 
@@ -142,7 +149,9 @@ class BaseFaceView extends WatchUi.WatchFace {
         var oldBattery = lastBattery;
 
         lastTime = timeStr;
-        lastDate = dateStr;
+        if (showDate) {
+            lastDate = dateStr;
+        }
         lastBattery = batteryStr;
 
         dc.setColor(COLOR_BG, COLOR_BG);
@@ -151,7 +160,7 @@ class BaseFaceView extends WatchUi.WatchFace {
         if (timeLabel != null && !timeStr.equals(oldTime)) {
             timeLabel.setText(timeStr);
         }
-        if (dateLabel != null && !dateStr.equals(oldDate)) {
+        if (showDate && dateLabel != null && !dateStr.equals(oldDate)) {
             dateLabel.setText(dateStr);
         }
         if (batteryLabel != null && !batteryStr.equals(oldBattery)) {

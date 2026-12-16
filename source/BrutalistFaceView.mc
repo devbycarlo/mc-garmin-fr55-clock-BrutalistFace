@@ -14,6 +14,9 @@ class BrutalistFaceView extends BaseFaceView {
 
     // BrutalistFace has no additional overrides needed beyond BaseFaceView
     // All logic is inherited from BaseFaceView
+    // Date display is disabled for BrutalistFace
+
+    protected var showDate = false;
 
     // Inflate and bind the XML layout resource tree structure
     // Override to use BrutalistFace layout
